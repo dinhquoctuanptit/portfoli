@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="Portfolio cá nhân – Web Developer & Sinh viên CNTT" />
+  <meta name="theme-color" content="#07030F" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+
+  <meta property="og:type"        content="website" />
+  <meta property="og:title"       content="Portfolio – Nguyễn Văn Tuấn" />
+  <meta property="og:description" content="Web Developer · Sinh viên CNTT" />
+
+  <title id="pageTitle">Portfolio – Nguyễn Văn Tuấn</title>
+
+  <!-- KHÔNG dùng Google Fonts — font đã nhúng local trong style.css -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- Custom cursor (desktop only, CSS media query kiểm soát) -->
+  <div id="cursor-dot"></div>
+  <div id="cursor-ring"></div>
+
+  <!-- Particle canvas -->
+  <canvas id="canvas-bg"></canvas>
+
+  <!-- ══════════════════════════════════════════
+       NAV
+  ═══════════════════════════════════════════ -->
+  <nav>
+    <div class="nav-inner">
+      <a class="nav-logo" href="#hero">
+        <span class="nav-logo-star">✦</span> Portfolio
+      </a>
+
+      <!-- Desktop links -->
+      <ul class="nav-links">
+        <li><a href="#about">Về tôi</a></li>
+        <li><a href="#skills">Kỹ năng</a></li>
+        <li><a href="#education">Học vấn</a></li>
+        <li><a href="#projects">Dự án</a></li>
+        <li><a href="#contact">Liên hệ</a></li>
+      </ul>
+
+      <div class="nav-right">
+        <button class="btn-edit-nav" onclick="requestEdit()" id="btnEditNav" title="Ctrl+E">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+            <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4z"/>
+          </svg>
+          Chỉnh sửa
+        </button>
+
+        <!-- Hamburger mobile -->
+        <button class="nav-hamburger" id="navHamburger" onclick="toggleDrawer()" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+
+      <div class="nav-progress" id="navProgress"></div>
+    </div>
+
+    <!-- Mobile drawer -->
+    <div class="nav-drawer" id="navDrawer">
+      <a href="#about"     onclick="closeDrawer()">Về tôi</a>
+      <a href="#skills"    onclick="closeDrawer()">Kỹ năng</a>
+      <a href="#education" onclick="closeDrawer()">Học vấn</a>
+      <a href="#projects"  onclick="closeDrawer()">Dự án</a>
+      <a href="#contact"   onclick="closeDrawer()">Liên hệ</a>
+    </div>
+  </nav>
+
+  <div class="site">
+
+    <!-- ══════════════════════════════════════════
+         HERO
+    ═══════════════════════════════════════════ -->
+    <section id="hero">
+      <div class="orbit-wrap">
+        <div class="orbit-ring"></div>
+        <div class="orbit-ring"></div>
+        <div class="orbit-ring"></div>
+        <div class="avatar-frame" onclick="handleAvatarClick()" title="Click để đổi ảnh (chế độ chỉnh sửa)">
+          <img id="avatarImg" src="" alt="Avatar" style="display:none" />
+          <div class="avatar-emoji-wrap" id="avatarEmojiWrap">
+            <div class="avatar-placeholder" id="avatarEmoji">🌙</div>
+          </div>
+          <div class="avatar-edit-hint">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="17 8 12 3 7 8"/>
+              <line x1="12" y1="3" x2="12" y2="15"/>
+            </svg>
+            Đổi ảnh
+          </div>
+        </div>
+      </div>
+      <input type="file" id="avatarInput" accept="image/*" onchange="handleAvatarFile(event)" />
+
+      <div class="hero-content">
+        <div class="hero-eyebrow">Chào mừng bạn đến với</div>
+        <h1 class="hero-name" id="heroName" contenteditable="false" spellcheck="false">Nguyễn Văn Tuấn</h1>
+        <p class="hero-role">
+          <span id="heroRole" contenteditable="false" spellcheck="false">Web Developer · Sinh viên CNTT</span>
+          <span class="typed-cursor"></span>
+        </p>
+        <div class="hero-socials" id="heroSocials"></div>
+      </div>
+
+      <div class="scroll-cta" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <circle cx="12" cy="12" r="10"/>
+          <path d="M12 8v4l3 3"/>
+        </svg>
+        Cuộn xuống
+        <div class="scroll-line"></div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+         ABOUT
+    ═══════════════════════════════════════════ -->
+    <section id="about">
+      <div class="container">
+        <div class="sec-eyebrow">
+          <svg class="star" viewBox="0 0 24 24" fill="var(--g)"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          Giới thiệu
+        </div>
+        <h2 class="sec-title reveal">Tôi là <span>ai?</span></h2>
+        <div class="about-grid">
+          <p class="about-text reveal reveal-delay-1" id="aboutText" contenteditable="false" spellcheck="false">
+            Xin chào! Tôi là sinh viên ngành Công nghệ thông tin, đam mê xây dựng các ứng dụng web hiện đại.
+            Tôi yêu thích việc biến những ý tưởng phức tạp thành sản phẩm đẹp và có ý nghĩa.
+            Luôn học hỏi và khám phá những công nghệ mới mỗi ngày.
+          </p>
+          <div class="about-stats reveal reveal-delay-2" id="aboutStats"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+         SKILLS
+    ═══════════════════════════════════════════ -->
+    <section id="skills">
+      <div class="container">
+        <div class="sec-eyebrow">
+          <svg class="star" viewBox="0 0 24 24" fill="var(--g)"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          Kỹ năng
+        </div>
+        <h2 class="sec-title reveal">Những gì tôi <span>biết</span></h2>
+        <div class="skills-wrap reveal reveal-delay-1" id="skillsWrap"></div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+         EDUCATION
+    ═══════════════════════════════════════════ -->
+    <section id="education">
+      <div class="container">
+        <div class="sec-eyebrow">
+          <svg class="star" viewBox="0 0 24 24" fill="var(--g)"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          Học vấn
+        </div>
+        <h2 class="sec-title reveal">Nền tảng <span>kiến thức</span></h2>
+        <div class="edu-timeline reveal reveal-delay-1" id="eduTimeline"></div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+         PROJECTS
+    ═══════════════════════════════════════════ -->
+    <section id="projects">
+      <div class="container">
+        <div class="sec-eyebrow">
+          <svg class="star" viewBox="0 0 24 24" fill="var(--g)"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          Dự án
+        </div>
+        <h2 class="sec-title reveal">Những gì tôi <span>xây dựng</span></h2>
+
+        <div class="projects-top reveal reveal-delay-1">
+          <p class="sec-desc" style="font-size:14px;margin-bottom:.5rem">
+            Kết nối GitHub để tự động tải toàn bộ repositories.
+          </p>
+          <div class="gh-connect-box">
+            <input class="gh-input" id="ghUsername" placeholder="GitHub username…"
+                   onkeydown="if(event.key==='Enter')fetchGitHub()" />
+            <button class="btn-fetch" id="btnFetch" onclick="fetchGitHub()">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="1 4 1 10 7 10"/>
+                <path d="M3.51 15a9 9 0 1 0 .49-3.6"/>
+              </svg>
+              Tải repos
+            </button>
+          </div>
+        </div>
+
+        <div class="proj-filters" id="projFilters" style="display:none"></div>
+        <div class="projects-grid" id="projectsGrid">
+          <div class="proj-empty">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+              <polyline points="9 22 9 12 15 12 15 22"/>
+            </svg>
+            Nhập GitHub username và nhấn "Tải repos"
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+         CONTACT
+    ═══════════════════════════════════════════ -->
+    <section id="contact">
+      <div class="container">
+        <div class="sec-eyebrow">
+          <svg class="star" viewBox="0 0 24 24" fill="var(--g)"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          Liên hệ
+        </div>
+        <h2 class="sec-title reveal">Kết nối <span>với tôi</span></h2>
+        <div class="contact-grid reveal reveal-delay-1" id="contactGrid"></div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="container">
+        Made with <span class="footer-heart">♥</span> by
+        <span class="footer-name" id="footerName">Nguyễn Văn Tuấn</span>
+        &nbsp;·&nbsp; <span id="footerYear"></span>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Floating save bar -->
+  <div class="save-bar">
+    <span class="save-bar-label">
+      <span class="save-bar-dot"></span>
+      Đang chỉnh sửa
+    </span>
+    <button class="btn-cancel" onclick="cancelEdit()">Hủy</button>
+    <button class="btn-save"   onclick="saveAll()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
+        <polyline points="17 21 17 13 7 13 7 21"/>
+        <polyline points="7 3 7 8 15 8"/>
+      </svg>
+      Lưu
+    </button>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <!-- ══ MODALS ══════════════════════════════════ -->
+
+  <!-- Password -->
+  <div class="modal-overlay" id="pwModal">
+    <div class="modal" style="max-width:360px">
+      <div class="modal-hd">
+        <span class="modal-title">✦ Xác thực chỉnh sửa</span>
+        <button class="modal-close" onclick="closeModal('pwModal')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Mật khẩu</label>
+        <input class="form-input" type="password" id="pwInput"
+               placeholder="Nhập mật khẩu…"
+               onkeydown="if(event.key==='Enter')verifyPw()" />
+        <div class="pw-error" id="pwError">❌ Mật khẩu không đúng!</div>
+      </div>
+      <div class="modal-ft">
+        <button class="btn-ghost"   onclick="closeModal('pwModal')">Hủy</button>
+        <button class="btn-primary" onclick="verifyPw()">Xác nhận →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Social edit -->
+  <div class="modal-overlay" id="socialModal">
+    <div class="modal">
+      <div class="modal-hd">
+        <span class="modal-title" id="socialModalTitle">✦ Chỉnh sửa liên kết</span>
+        <button class="modal-close" onclick="closeModal('socialModal')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Tên hiển thị</label>
+        <input class="form-input" id="sLabel" placeholder="vd: Facebook cá nhân" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">URL / Địa chỉ</label>
+        <input class="form-input" id="sUrl" placeholder="https://…" />
+        <div class="form-hint">Để trống nếu không muốn hiển thị.</div>
+      </div>
+      <div class="modal-ft">
+        <button class="btn-ghost"   onclick="closeModal('socialModal')">Hủy</button>
+        <button class="btn-primary" onclick="saveSocial()">Lưu</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stat edit -->
+  <div class="modal-overlay" id="statModal">
+    <div class="modal" style="max-width:380px">
+      <div class="modal-hd">
+        <span class="modal-title">✦ Chỉnh sửa thông tin</span>
+        <button class="modal-close" onclick="closeModal('statModal')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Nhãn</label>
+        <input class="form-input" id="stLabel" placeholder="vd: Trường học" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Nội dung</label>
+        <input class="form-input" id="stValue" placeholder="vd: ĐH Công nghệ" />
+      </div>
+      <div class="modal-ft">
+        <button class="btn-ghost"   onclick="closeModal('statModal')">Hủy</button>
+        <button class="btn-primary" onclick="saveStat()">Lưu</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Skill edit -->
+  <div class="modal-overlay" id="skillModal">
+    <div class="modal">
+      <div class="modal-hd">
+        <span class="modal-title">✦ Quản lý kỹ năng</span>
+        <button class="modal-close" onclick="closeModal('skillModal')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Nhóm kỹ năng</label>
+        <input class="form-input" id="skGroup" placeholder="vd: Frontend, Backend…" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Màu (hex)</label>
+        <input class="form-input" id="skColor" placeholder="#8B5CF6" style="font-family:monospace" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Kỹ năng (cách bằng dấu phẩy)</label>
+        <textarea class="form-textarea" id="skItems" placeholder="HTML, CSS, JavaScript…"></textarea>
+      </div>
+      <div class="modal-ft">
+        <button class="btn-ghost"   onclick="closeModal('skillModal')">Hủy</button>
+        <button class="btn-primary" onclick="saveSkillGroup()">Lưu nhóm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Education edit -->
+  <div class="modal-overlay" id="eduModal">
+    <div class="modal">
+      <div class="modal-hd">
+        <span class="modal-title">✦ Chỉnh sửa học vấn</span>
+        <button class="modal-close" onclick="closeModal('eduModal')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Tên trường</label>
+        <input class="form-input" id="eduSchoolInp" placeholder="Trường Đại học…" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Chuyên ngành</label>
+        <input class="form-input" id="eduMajorInp" placeholder="Ngành Công nghệ thông tin" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Thời gian</label>
+        <input class="form-input" id="eduYearInp" placeholder="2022 – 2026" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Ghi chú (tùy chọn)</label>
+        <input class="form-input" id="eduNoteInp" placeholder="GPA 3.8/4.0, Học bổng…" />
+      </div>
+      <div class="modal-ft">
+        <button class="btn-ghost"   onclick="closeModal('eduModal')">Hủy</button>
+        <button class="btn-primary" onclick="saveEdu()">Lưu</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- config trước → main sau -->
+  <script src="js/config.js"></script>
+  <script src="js/main.js"></script>
+
+  <!-- Mobile drawer script nhỏ -->
+  <script>
+    function toggleDrawer() {
+      const d = document.getElementById('navDrawer');
+      const h = document.getElementById('navHamburger');
+      d.classList.toggle('open');
+      h.classList.toggle('open');
+    }
+    function closeDrawer() {
+      document.getElementById('navDrawer').classList.remove('open');
+      document.getElementById('navHamburger').classList.remove('open');
+    }
+    // Đóng drawer khi click ngoài
+    document.addEventListener('click', e => {
+      const nav = document.querySelector('nav');
+      if (!nav.contains(e.target)) closeDrawer();
+    });
+  </script>
+
+</body>
+</html>
